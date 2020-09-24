@@ -15,6 +15,8 @@ In order to run these tools you will need a number of session cookies: SSID, HSI
 
 ![img](https://cdn.discordapp.com/attachments/755014597811109898/758618624902168586/unknown.png)
 
+[Here's a fast version of how to get to this screen on Chrome](https://developers.google.com/web/tools/chrome-devtools/storage/cookies)
+
 ### Run locally
 
 WIP
