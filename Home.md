@@ -3,6 +3,7 @@
 ***
 
 ## What this project is all about
+https://tracker.archiveteam.org/ext-yt-communitycontribs/
 
 ***
 
@@ -14,9 +15,16 @@ In order to run these tools you will need a number of session cookies: SSID, HSI
 
 ![img](https://cdn.discordapp.com/attachments/755014597811109898/758618624902168586/unknown.png)
 
+### Run locally
+
+WIP
+
 ### Heroku
 
 If you're familiar with Heroku, you can just deploy the YTCC archiving tool from this template:
 
 https://heroku.com/deploy?template=https://github.com/Data-Horde/ytcc-archive-heroku 
 
+### Docker
+
+WIP
