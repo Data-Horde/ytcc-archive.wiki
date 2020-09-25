@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-In order to run these tools you will need to provide "session cookies", you can think of this as a lazy way of logging onto YouTube:
+In order to run the worker you will need to provide "session cookies", you can think of this as a lazy way of logging onto YouTube:
 
 - In a new/guest/Incognito browser profile, create a test Google account.
 (Use a separate browser profile so the cookies don't get associated with your main Google account).
@@ -16,29 +16,33 @@ The cookie values are needed because a Google account (any Google account) is re
 
 <p style="text-align:center;"><img class="centerImage" src="https://cdn.discordapp.com/attachments/755014597811109898/758618624902168586/unknown.png" width=80%></p>
 
-Last but not least you will need to pick a `TRACKER_USERNAME`, this is the name that is used for the [dashboard](https://tracker.archiveteam.org/ext-yt-communitycontribs/), think of it like your name on a leaderboard. Try to keep it alphanumeric and avoid spaces.
+- Last but not least you will need to pick a `TRACKER_USERNAME`, this is the name that is used for the [dashboard](https://tracker.archiveteam.org/ext-yt-communitycontribs/), think of it like your name on a leaderboard. Try to keep it alphanumeric and avoid spaces.
 
-## Where to run the worker
+Now onto the question of Where to run the worker from...
 
-Question....
-
-## Heroku
+## Method 1: Heroku
 
 If you're familiar with Heroku, you can just deploy the YTCC archiving tool just by clicking here:
 
 [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/Data-Horde/ytcc-archive-heroku)
 
 And if you're not familiar with Heroku, consider the following: 
+- It's a cloud environment where you don't have to worry about bandwidth or turning off your computer.
 - automatic updates every few hours. 
 - Deploy up to 5 instances of it to a free Heroku account (total max monthly runtime 550 hours)
 - no programming knowledge necessary, just create a new account and you'll be set!
 
+Once you're registered or signed in, all you'll have to do is name your app whatever you want, and then fill in `HSID`, `SSID`, `SID` and the`TRACKER_USERNAME` of your choosing.
+- The `TRACKER_USERNAME`
 <p style="text-align:center;"><img class="centerImage" src="https://cdn.discordapp.com/attachments/755918971487911947/759049420809175050/H1.png" width=50%></p>
 <p style="text-align:center;"><img class="centerImage" src="https://cdn.discordapp.com/attachments/755918971487911947/759049419206295583/H2.png" width=50%></p>
 
-## Run locally
+When setup completes, Heroku should continue to run the worker automatically until you cancel it.
 
-### Setup
+You can deploy upto 5 copies of the same template (for free), if you want to maximize throughput! Just give the copies different app names.
+
+## Method 2: Run Locally
+
 - Ensure that the following are all installed on your system:
   - `python` 3.8.6, 
   - `zip`,
@@ -55,9 +59,21 @@ pip install -r requirements.txt
 - You'll have to specify your `HSID`, `SSID`, and `SID` inside of `config.json`
 - The `TRACKER_USERNAME` can also be specified in `config.json` or as an environment variable.
 
-## Docker
+## Method 3: Run in a Docker Container
 
-WIP
+Image on [dockerhub](https://hub.docker.com/r/fusl/ytcc-archive) provided by [Fusl](https://meo.ws).
 
-You can also make a new image using the Dockerfile provided in this repo.
+```bash
+docker pull fusl/ytcc-archive
+```
+
+Run a container with:
+
+```bash
+docker container run --restart=unless-stopped --network=host -d --tmpfs /grab/out --name=grab_ext-yt-communitycontribs -e HSID=[YOUR-HSID]-e SID=[YOUR-SID] -e SSID=[YOUR-SSID] -e TRACKER_USERNAME=[YOUR-TRACKER_USERNAME] -e PYTHONUNBUFFERED=1 fusl/ytcc-archive
+```
+
+**IMPORTANT: Take care to replace `[YOUR-HSID]`, `[YOUR-SID]`, `[YOUR-SSID]`, `[YOUR-TRACKER_USERNAME]` with your values. **
+
+Feel free to `build` your own image using the Dockerfile provided in this repo.
 
