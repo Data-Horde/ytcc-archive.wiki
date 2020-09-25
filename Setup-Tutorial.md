@@ -73,7 +73,7 @@ Run a container with:
 docker container run --restart=unless-stopped --network=host -d --tmpfs /grab/out --name=grab_ext-yt-communitycontribs -e HSID=[YOUR-HSID]-e SID=[YOUR-SID] -e SSID=[YOUR-SSID] -e TRACKER_USERNAME=[YOUR-TRACKER_USERNAME] -e PYTHONUNBUFFERED=1 fusl/ytcc-archive
 ```
 
-**IMPORTANT: Take care to replace `[YOUR-HSID]`, `[YOUR-SID]`, `[YOUR-SSID]`, `[YOUR-TRACKER_USERNAME]` with your values. **
+**IMPORTANT: Take care to replace `[YOUR-HSID]`, `[YOUR-SID]`, `[YOUR-SSID]`, `[YOUR-TRACKER_USERNAME]` with your values.**
 
 Feel free to `build` your own image using the Dockerfile provided in this repo.
 
