@@ -16,7 +16,7 @@ The cookie values are needed because a Google account (any Google account) is re
 
 <p style="text-align:center;"><img class="centerImage" src="https://cdn.discordapp.com/attachments/755014597811109898/758618624902168586/unknown.png" width=80%></p>
 
-Last but not least you will need to pick a `TRACKER_USERNAME`, you can think of this as your name on the tracker leaderboard. Try to keep it alphanumeric and avoid spaces.
+Last but not least you will need to pick a `TRACKER_USERNAME`, this is the name that is used for the [dashboard](https://tracker.archiveteam.org/ext-yt-communitycontribs/), think of it like your name on a leaderboard. Try to keep it alphanumeric and avoid spaces.
 
 ## Where to run the worker
 
@@ -52,10 +52,8 @@ pip install -r requirements.txt
 # note that aioquic will be required for a future update.
 ```
 
-- Because the captioning editor is only available to logged-in users, you will have to specify the values of three session cookies for any Google account (`HSID`, `SSID`, and `SID`).
-
-The `TRACKER_USERNAME` can also be specified in `config.json` or as an environment variable. This is the name that is used for the [dashboard](https://tracker.archiveteam.org/ext-yt-communitycontribs/).
-
+- You'll have to specify your `HSID`, `SSID`, and `SID` inside of `config.json`
+- The `TRACKER_USERNAME` can also be specified in `config.json` or as an environment variable.
 
 ## Docker
 
