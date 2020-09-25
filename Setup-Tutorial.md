@@ -17,6 +17,7 @@ The cookie values are needed because a Google account (any Google account) is re
 <p style="text-align:center;"><img class="centerImage" src="https://cdn.discordapp.com/attachments/755014597811109898/758618624902168586/unknown.png" width=80%></p>
 
 - Last but not least you will need to pick a `TRACKER_USERNAME`, this is the name that is used for the [dashboard](https://tracker.archiveteam.org/ext-yt-communitycontribs/), think of it like your name on a leaderboard. 
+
 **IMPORTANT: Keep your `TRACKER_USERNAME` alphanumeric and avoid spaces, to avoid getting errors.**
 
 Now onto the question of Where to run the worker from...
@@ -77,4 +78,3 @@ docker container run --restart=unless-stopped --network=host -d --tmpfs /grab/ou
 **IMPORTANT: Take care to replace `[YOUR-HSID]`, `[YOUR-SID]`, `[YOUR-SSID]`, `[YOUR-TRACKER_USERNAME]` with your values.**
 
 Feel free to `build` your own image using the Dockerfile provided in this repo.
-
