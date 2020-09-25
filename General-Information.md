@@ -1,6 +1,6 @@
 ## What this project is all about
 
-YouTube's community captions...
+YouTube's [community contributions](https://www.youtube.com/watch?v=oSGfe9PDyjM), that's the feature which allows viewers to add captions/subtitles, translated titles and video descriptions on videos. YouTube has decided to do away with this feature on September 28.
 
 ### Why would YouTube do this?
 
